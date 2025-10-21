@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Coupang Mobile Search (Mock)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Safe area for notched devices -->
+    <div class="safe-area"></div>
+
+    <!-- Header: location, search, icons -->
+    <header class="cp-header">
+      <div class="cp-header__top">
+        <button class="cp-header__location" aria-label="Delivery location">
+          <span class="cp-header__location-pin">📍</span>
+          <span class="cp-header__location-text">서울 중구</span>
+        </button>
+        <div class="cp-header__icons">
+          <button class="icon-btn" aria-label="Voice search">🎤</button>
+          <button class="icon-btn" aria-label="Cart">🛒</button>
+        </div>
+      </div>
+      <div class="cp-header__search">
+        <div class="cp-search">
+          <span class="cp-search__icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="원하는 상품을 검색해보세요" autocomplete="off" />
+          <button id="clearSearch" class="cp-search__clear" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+      <div class="cp-header__tabs">
+        <button class="tab active">전체</button>
+        <button class="tab">로켓배송</button>
+        <button class="tab">로켓프레시</button>
+        <button class="tab">쿠팡플레이</button>
+      </div>
+    </header>
+
+    <!-- Sticky chips row: filters and sort -->
+    <div class="cp-chips" id="chipsBar">
+      <button class="chip" data-filter="rocket">로켓배송</button>
+      <button class="chip" data-filter="wow">와우회원가</button>
+      <button class="chip" data-filter="discount">할인중</button>
+      <button class="chip" data-filter="fresh">프레시</button>
+      <button class="chip chip--ghost" id="openSort">정렬 ▾</button>
+    </div>
+
+    <!-- Product list container -->
+    <main id="content" class="cp-content">
+      <div id="productList" class="cp-products" aria-live="polite"></div>
+      <div id="skeletonList" class="cp-skeletons hidden"></div>
+      <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+      <div id="listEnd" class="list-end">더 이상 결과가 없습니다</div>
+    </main>
+
+    <!-- Bottom sheet for sorting -->
+    <div id="sortSheet" class="sheet">
+      <div class="sheet__backdrop" id="closeSort"></div>
+      <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sortTitle">
+        <div class="sheet__handle"></div>
+        <h3 id="sortTitle" class="sheet__title">정렬</h3>
+        <div class="sheet__options">
+          <label class="radio"><input type="radio" name="sort" value="relevance" checked /><span>추천순</span></label>
+          <label class="radio"><input type="radio" name="sort" value="latest" /><span>최신순</span></label>
+          <label class="radio"><input type="radio" name="sort" value="low" /><span>낮은 가격순</span></label>
+          <label class="radio"><input type="radio" name="sort" value="high" /><span>높은 가격순</span></label>
+          <label class="radio"><input type="radio" name="sort" value="rating" /><span>상품평순</span></label>
+        </div>
+        <button id="applySort" class="sheet__apply">적용</button>
+      </div>
+    </div>
+
+    <!-- Bottom navigation -->
+    <nav class="cp-tabbar" aria-label="Primary">
+      <button class="tabbar-item active">홈</button>
+      <button class="tabbar-item">카테고리</button>
+      <button class="tabbar-item">검색</button>
+      <button class="tabbar-item">마이쿠팡</button>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
